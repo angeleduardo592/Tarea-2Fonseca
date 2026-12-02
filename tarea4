@@ -4,23 +4,28 @@ Para los problemas 1-3 hay que probar la función con los ejemplos mostrados, pa
 1. MiEsDigito
 
 Input: un string
+
 Output: Booleano indicando si el string se compone de puros números
 MiEsDigito("1234") == True # probamos si funciona con puros números
 MiEsDigito("abcd") == False # probamos si funciona con puras letras
 MiEsDigito("123a") == False # probamos si hay números y letras
 MiEsDigito("12a4") == False # probamos que la letra esté a la mitad de los números
 
-def MiEsCodigo(texto):
-    for caracter in texto:
-        if caracter < "0" or caracter > "9":
+def MiEsDigito(s):
+    if len(s) == 0:
+        return False
+    for caracter in s:
+        if caracter not in "0123456789":
             return False
     return True
 
-print(MiEsCodigo("1234"))
-print(MiEsCodigo("abcd"))
-print(MiEsCodigo("123a"))
-print(MiEsCodigo("12a4"))
- 
+print(MiEsDigito("1234")) == True 
+print(MiEsDigito("abcd")) == False 
+print(MiEsDigito("123a")) == False
+print(MiEsDigito("12a4")) == False
+
+resultado
+
 True
 False
 False
@@ -39,12 +44,25 @@ MiConteo("hola mundo","!") == 0
 MiConteo("hola mundo","") == 0
 MiConteo("","A") == 0
 
-def MiConteo(texto, caracter):
-    contador = 0
-    for letra in texto:
-        if letra == caracter:
-            contador = contador + 1
-    return contador
+def MiConteo(s, c):
+    if len(c) == 0:
+        return 0
+    cuenta = 0
+    for caracter in s:
+        if caracter == c:
+            cuenta += 1
+    return cuenta
+
+print(MiConteo("hola mundo", "o"))
+print(MiConteo("hola mundo", "h"))
+print(MiConteo("hola mundo", " "))
+print(MiConteo("hola mundo", "r"))
+print(MiConteo("hola mundo", "!"))
+print(MiConteo("hola mundo", ""))
+print(MiConteo("", "A"))
+
+respuesta
+
 2
 1
 1
@@ -64,15 +82,22 @@ GCcontent("AAAA") == 0
 GCcontent("ATgc") == .5
 GCcontent("GGCC") == 1
 
-def GCcontent(secuencia):
-    if len(secuencia) == 0:
+def GCcontent(s):
+    if len(s) == 0:
         return 0
-    secuencia = secuencia.upper()
-    contador = 0
-    for base in secuencia:
-        if base == "G" or base == "C":
-            contador = contador + 1
-    return contador / len(secuencia)
+    cuenta = 0
+    for caracter in s:
+        if caracter in "GCgc":
+            cuenta += 1
+    return cuenta / len(s)
+
+print(GCcontent("ATGC") == .5)
+print(GCcontent("") == 0)
+print(GCcontent("AAAA") == 0)
+print(GCcontent("ATgc") == .5)
+print(GCcontent("GGCC") == 1)
+
+respuesta
 
 0
 0.5
@@ -86,22 +111,27 @@ def GCcontent(secuencia):
 Input: un string
 Output: un string que invierta las mayúsculas y minúsculas
 
-def MiSwapCase(texto):
+def MiSwapCase(s):
     resultado = ""
-    for letra in texto:
-        if letra.isupper():                       
-            resultado = resultado + letra.lower()
-        elif letra.islower():                     
-            resultado = resultado + letra.upper()
-        else:                                     
-            resultado = resultado + letra
+    for caracter in s:
+        if caracter.isupper():
+            resultado += caracter.lower()
+        elif caracter.islower():
+            resultado += caracter.upper()
+        else:
+            resultado += caracter
     return resultado
 
-hOLA CRACK
+print(MiSwapCase("Teamo mama"))
+print(MiSwapCase("ABCD"))
+print(MiSwapCase("a1B2 c!"))
+print(MiSwapCase("") == "") 
+
+respuesta
+tEAMO MAMA
 abcd
-ABCD
-hOLA 1234!
-aYY MI gATITO
+A1b2 C!
+True
 
 (1 punto)
 5. MiCapitalize
@@ -109,34 +139,46 @@ aYY MI gATITO
 Input: un string
 Output: un string que tenga la primera letra en mayúsculas
 
-def MiCapitalize(texto):
-    if len(texto) == 0:                 
-        return texto
-    return texto[0].upper() + texto[1:]
+def MiCapitalize(s):
+    if len(s) == 0:
+        return s
+    return s[0].upper() + s[1:]
 
-print(MiCapitalize("holaaa papuss"))  
-print(MiCapitalize("hola"))       
-print(MiCapitalize("en brujado"))
+print(MiCapitalize("ilove"))
+print(MiCapitalize("Hola"))
+print(MiCapitalize("hola papuss"))               
+print(MiCapitalize("buenas Noches"))        
+print(MiCapitalize("jajjajjja"))
 
-Holaaa papuss
+respuesta 
+
+Ilove
 Hola
-En brujado
+Hola papuss
+Buenas Noches
+Jajjajjja
 
 (2 puntos)
 6. EsPar
 Input: Un número entero
 Output: Imprime si el número es par o impar, no debe regresar nada
 
-def EsPar(numero):
-    if numero % 2 == 0:
-        print("Es par")
+ddef EsPar(n):
+    if n % 2 == 0:
+        print("par")
     else:
-        print("Es impar")
+        print("impar")
 
-EsPar(8)    
-EsPar(3)   
-EsPar(1)    
+EsPar(4)
+EsPar(7)
+EsPar(0)
+EsPar(5)
+EsPar(-7)
 
-Es par
-Es impar
-Es impar
+respuesta
+
+par
+impar
+par
+impar
+impar
