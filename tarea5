@@ -41,11 +41,26 @@ imprimir_gc_por_linea("16sVarios.fasta")
 (2 puntos)
 3. Para la primera secuencia de cada segmento, imprima su secuencia complementaria
 
-print(complemento(linea))
-            es_primera = False
+def complementarias(archivo):
+    tabla = str.maketrans("ACGT", "TGCA")
+    secuencia = ""
 
-ACTTACATGCTTCTGCAGGACTTATTAGTGG
-AATATGAGATTTAAGCCCAGGTGAAAATAAA
+    with open(archivo) as fasta:
+        for linea in fasta:
+            linea = linea.strip()
+
+            if linea.startswith(">"):
+                if secuencia:
+                    print(secuencia.translate(tabla))
+                secuencia = ""
+            else:
+                secuencia += linea
+
+        if secuencia:
+            print(secuencia.translate(tabla))
+
+
+complementarias("16sVarios.fasta")
 
 (2 punto)
 4. Imprima el número de línea donde encuentre el codón "ATG" en el formato "ATG en línea <número de línea>"
