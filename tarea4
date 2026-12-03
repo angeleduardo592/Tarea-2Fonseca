@@ -163,7 +163,7 @@ Jajjajjja
 Input: Un número entero
 Output: Imprime si el número es par o impar, no debe regresar nada
 
-ddef EsPar(n):
+def EsPar(n):
     if n % 2 == 0:
         print("par")
     else:
